@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+backend/.mongo-data/
+frontend/.next/
+frontend/next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+
+# Local tooling (not part of the project)
+.claude/
+frontend/AGENTS.md
