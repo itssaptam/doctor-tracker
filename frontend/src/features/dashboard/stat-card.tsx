@@ -1,0 +1,52 @@
+import type { LucideIcon } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/cn";
+
+interface StatCardProps {
+  label: string;
+  value: string;
+  icon: LucideIcon;
+  tone: string;
+  hint?: string;
+  trend?: number | null;
+}
+
+export function StatCard({ label, value, icon: Icon, tone, hint, trend }: StatCardProps) {
+  return (
+    <Card className="p-4 sm:p-5">
+      <div className="flex items-start justify-between gap-2">
+        <p className="text-xs font-medium text-slate-500 sm:text-sm">{label}</p>
+        <span className={cn("flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-9 sm:w-9", tone)}>
+          <Icon className="h-4 w-4 sm:h-4.5 sm:w-4.5" aria-hidden />
+        </span>
+      </div>
+      <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums sm:mt-2 sm:text-3xl">{value}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+        {trend != null && (
+          <span
+            className={cn(
+              "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-medium",
+              trend >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700",
+            )}
+          >
+            {trend >= 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}
+            {Math.abs(trend)}%
+          </span>
+        )}
+        {hint && <span className="text-slate-500">{hint}</span>}
+      </div>
+    </Card>
+  );
+}
+
+export function StatCardSkeleton() {
+  return (
+    <Card className="space-y-3 p-4 sm:p-5">
+      <Skeleton className="h-4 w-24" />
+      <Skeleton className="h-8 w-20" />
+      <Skeleton className="h-3 w-32" />
+    </Card>
+  );
+}
