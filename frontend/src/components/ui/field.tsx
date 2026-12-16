@@ -25,7 +25,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSel
       <select
         ref={ref}
         aria-invalid={invalid || undefined}
-        className={cn(control, "h-10 pr-8", invalid && "ring-rose-400 focus:ring-rose-500", className)}
+        className={cn(control, "select-chevron h-10 pr-10", invalid && "ring-rose-400 focus:ring-rose-500", className)}
         {...props}
       >
         {children}
