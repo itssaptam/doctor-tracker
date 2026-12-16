@@ -2,7 +2,7 @@ import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type Selec
 import { cn } from "@/lib/cn";
 
 const control =
-  "block w-full rounded-lg border-0 bg-white px-3 text-sm text-slate-900 shadow-xs ring-1 ring-inset ring-slate-200 " +
+  "block w-full rounded-lg border-0 bg-surface px-3 text-sm text-slate-900 shadow-xs ring-1 ring-inset ring-slate-200 " +
   "placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-500 focus:outline-none " +
   "disabled:bg-slate-50 disabled:text-slate-500";
 
@@ -55,7 +55,7 @@ export function Field({ label, error, hint, required, className, children }: Fie
       </label>
       {children({ id, invalid: Boolean(error), "aria-describedby": descId })}
       {(error || hint) && (
-        <p id={descId} className={cn("text-xs", error ? "text-rose-600" : "text-slate-500")}>
+        <p id={descId} className={cn("text-xs", error ? "text-rose-600 dark:text-rose-400" : "text-slate-500")}>
           {error ?? hint}
         </p>
       )}

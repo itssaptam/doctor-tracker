@@ -18,8 +18,8 @@ export function ConfirmDialog({ open, title, message, confirmLabel = "Delete", l
   return (
     <Modal open={open} onClose={onClose} title={title} size="sm">
       <div className="flex gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-50">
-          <AlertTriangle className="h-5 w-5 text-rose-600" aria-hidden />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-rose-50 dark:bg-rose-500/15">
+          <AlertTriangle className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden />
         </div>
         <p className="text-sm text-slate-600">{message}</p>
       </div>

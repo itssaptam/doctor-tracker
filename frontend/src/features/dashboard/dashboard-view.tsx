@@ -39,7 +39,7 @@ const FILTER_KEYS = ["range"] as const;
 
 function RangePicker({ value, onChange }: { value: number; onChange: (days: number) => void }) {
   return (
-    <div role="radiogroup" aria-label="Date range" className="inline-flex rounded-lg bg-white p-1 shadow-xs ring-1 ring-slate-200">
+    <div role="radiogroup" aria-label="Date range" className="inline-flex rounded-lg bg-surface p-1 shadow-xs ring-1 ring-slate-200">
       {RANGES.map((r) => (
         <button
           key={r.days}
@@ -98,21 +98,21 @@ export function DashboardView() {
                   label="Total doctors"
                   value={formatNumber(data.totals.doctors)}
                   icon={Stethoscope}
-                  tone="bg-brand-50 text-brand-600"
+                  tone="bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
                   hint={`+${formatNumber(data.totals.newDoctors)} in ${rangeLabel}`}
                 />
                 <StatCard
                   label="Total patients"
                   value={formatNumber(data.totals.patients)}
                   icon={Users}
-                  tone="bg-emerald-50 text-emerald-600"
+                  tone="bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
                   hint={`across ${formatNumber(data.totals.conditions)} conditions`}
                 />
                 <StatCard
                   label="New patients"
                   value={formatNumber(data.totals.newPatients)}
                   icon={CalendarPlus}
-                  tone="bg-amber-50 text-amber-600"
+                  tone="bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400"
                   trend={trend}
                   hint="vs previous period"
                 />
@@ -120,7 +120,7 @@ export function DashboardView() {
                   label="Avg. patients / doctor"
                   value={String(data.totals.avgPatientsPerDoctor)}
                   icon={Activity}
-                  tone="bg-violet-50 text-violet-600"
+                  tone="bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400"
                   hint="current caseload"
                 />
               </>
@@ -169,7 +169,7 @@ export function DashboardView() {
                 title="Patients per doctor"
                 description="Top 10 doctors by caseload"
                 action={
-                  <Link href="/doctors" className="text-xs font-medium text-brand-600 hover:text-brand-700">
+                  <Link href="/doctors" className="text-xs font-medium text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300">
                     View all doctors →
                   </Link>
                 }
@@ -191,7 +191,7 @@ export function DashboardView() {
                           className="group block rounded-md focus-visible:outline-2 focus-visible:outline-brand-500"
                         >
                           <div className="flex justify-between text-sm">
-                            <span className="text-slate-700 group-hover:text-brand-700">{c.condition}</span>
+                            <span className="text-slate-700 group-hover:text-brand-700 dark:group-hover:text-brand-300">{c.condition}</span>
                             <span className="font-medium text-slate-900 tabular-nums">{formatNumber(c.count)}</span>
                           </div>
                           <div className="mt-1.5 h-1.5 rounded-full bg-slate-100">

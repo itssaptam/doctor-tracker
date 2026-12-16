@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Activity, BarChart3, ShieldCheck, Stethoscope } from "lucide-react";
 import { LoginForm } from "@/features/auth/login-form";
+import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export const metadata: Metadata = { title: "Sign in" };
 
@@ -14,7 +15,7 @@ const HIGHLIGHTS = [
 export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <section className="relative hidden overflow-hidden bg-brand-700 p-12 text-white lg:flex lg:flex-col lg:justify-between">
+      <section className="relative hidden overflow-hidden bg-brand-700 p-12 dark:bg-brand-900 text-white lg:flex lg:flex-col lg:justify-between">
         <div
           aria-hidden
           className="absolute inset-0 opacity-40"
@@ -45,7 +46,8 @@ export default function LoginPage() {
         <p className="relative text-sm text-brand-100/80">Built for clinic and hospital administrators.</p>
       </section>
 
-      <section className="flex items-center justify-center px-6 py-12">
+      <section className="relative flex items-center justify-center px-6 py-12">
+        <ThemeToggle className="absolute top-5 right-5" />
         <div className="w-full max-w-sm">
           <div className="mb-8 flex items-center gap-2.5 lg:hidden">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white">

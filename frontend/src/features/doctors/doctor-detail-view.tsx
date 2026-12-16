@@ -75,7 +75,7 @@ export function DoctorDetailView({ id }: { id: string }) {
       header: "Actions",
       className: "w-16 text-right",
       cell: (p) => (
-        <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Remove ${p.name}`} className="hover:bg-rose-50 hover:text-rose-600">
+        <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Remove ${p.name}`} className="hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15 dark:hover:text-rose-400">
           <Trash2 className="h-4 w-4" />
         </Button>
       ),
@@ -131,12 +131,12 @@ export function DoctorDetailView({ id }: { id: string }) {
                   {doctor.hospital}
                 </ProfileItem>
                 <ProfileItem icon={Mail} label="Email">
-                  <a href={`mailto:${doctor.email}`} className="hover:text-brand-700">
+                  <a href={`mailto:${doctor.email}`} className="hover:text-brand-700 dark:hover:text-brand-300">
                     {doctor.email}
                   </a>
                 </ProfileItem>
                 <ProfileItem icon={Phone} label="Phone">
-                  <a href={`tel:${doctor.phone}`} className="hover:text-brand-700">
+                  <a href={`tel:${doctor.phone}`} className="hover:text-brand-700 dark:hover:text-brand-300">
                     {doctor.phone}
                   </a>
                 </ProfileItem>

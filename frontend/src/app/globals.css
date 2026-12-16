@@ -1,11 +1,17 @@
 @import "tailwindcss";
 
+/* Dark mode is class-based: <html class="dark">, set before first paint by the
+   script in app/layout.tsx and toggled by <ThemeToggle>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @theme {
+  /* Background of cards, inputs, menus and dialogs. */
+  --color-surface: #ffffff;
   --color-brand-50: #eef6ff;
   --color-brand-100: #d9eaff;
   --color-brand-200: #bcdbff;
@@ -20,6 +26,27 @@
 
 html {
   color-scheme: light;
+}
+
+/* Dark theme. The neutral (slate) scale and the surface color are re-mapped,
+   so every component that uses them follows without extra classes; colored
+   accents (badges, avatars, stat icons) carry their own dark: variants. */
+.dark {
+  color-scheme: dark;
+  --color-surface: #0f172a;
+  --color-slate-50: #080d1a;
+  --color-slate-100: #1a2336;
+  --color-slate-200: #273247;
+  --color-slate-300: #3b475c;
+  --color-slate-400: #6b788e;
+  --color-slate-500: #94a1b5;
+  --color-slate-600: #aeb8c8;
+  --color-slate-700: #cbd3df;
+  --color-slate-800: #dfe5ec;
+  --color-slate-900: #f1f4f8;
+}
+.dark dialog::backdrop {
+  background: rgb(2 6 23 / 0.7);
 }
 
 body {

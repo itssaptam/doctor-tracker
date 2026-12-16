@@ -34,7 +34,7 @@ export function LoginForm() {
   return (
     <form onSubmit={onSubmit} className="mt-8 space-y-5" noValidate>
       {error && !error.details && (
-        <div role="alert" className="flex items-start gap-2 rounded-lg bg-rose-50 px-3 py-2.5 text-sm text-rose-700 ring-1 ring-rose-200">
+        <div role="alert" className="flex items-start gap-2 rounded-lg bg-rose-50 px-3 py-2.5 text-sm text-rose-700 ring-1 ring-rose-200 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-500/30">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
           {error.message}
         </div>

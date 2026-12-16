@@ -29,7 +29,7 @@ function DoctorLink({ doctor }: { doctor: Patient["doctor"] }) {
   const d = doctor as DoctorRef;
   return (
     <div className="min-w-0">
-      <Link href={`/doctors/${d._id}`} className="block truncate font-medium text-slate-700 hover:text-brand-700">
+      <Link href={`/doctors/${d._id}`} className="block truncate font-medium text-slate-700 hover:text-brand-700 dark:hover:text-brand-300">
         {d.name}
       </Link>
       <p className="truncate text-xs text-slate-500">{d.specialization}</p>
@@ -70,7 +70,7 @@ export function PatientsView() {
       <Button variant="ghost" size="icon" onClick={() => setEditing(p)} aria-label={`Edit ${p.name}`}>
         <Pencil className="h-4 w-4" />
       </Button>
-      <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Delete ${p.name}`} className="hover:bg-rose-50 hover:text-rose-600">
+      <Button variant="ghost" size="icon" onClick={() => setToDelete(p)} aria-label={`Delete ${p.name}`} className="hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-500/15 dark:hover:text-rose-400">
         <Trash2 className="h-4 w-4" />
       </Button>
     </div>

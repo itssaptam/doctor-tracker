@@ -28,7 +28,7 @@ export function StatCard({ label, value, icon: Icon, tone, hint, trend }: StatCa
           <span
             className={cn(
               "inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-medium",
-              trend >= 0 ? "bg-emerald-50 text-emerald-700" : "bg-rose-50 text-rose-700",
+              trend >= 0 ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" : "bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300",
             )}
           >
             {trend >= 0 ? <TrendingUp className="h-3 w-3" /> : <TrendingDown className="h-3 w-3" />}

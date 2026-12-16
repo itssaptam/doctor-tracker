@@ -28,7 +28,7 @@ const columns: Column<Doctor>[] = [
       <div className="flex items-center gap-3">
         <Avatar name={d.name} />
         <div className="min-w-0">
-          <Link href={`/doctors/${d._id}`} className="block truncate font-medium text-slate-900 hover:text-brand-700">
+          <Link href={`/doctors/${d._id}`} className="block truncate font-medium text-slate-900 hover:text-brand-700 dark:hover:text-brand-300">
             {d.name}
           </Link>
           <p className="truncate text-xs text-slate-500">{d.email}</p>
