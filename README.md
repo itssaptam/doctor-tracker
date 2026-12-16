@@ -208,6 +208,10 @@ UI state that should survive a reload or be shareable (search, filters, sort, pa
 
 ## Visual evidence
 
+### Landing page
+
+![Landing page](docs/screenshots/landing-desktop.png)
+
 ### Desktop
 
 | Dashboard | Doctors |
@@ -221,6 +225,12 @@ UI state that should survive a reload or be shareable (search, filters, sort, pa
 | Sign in | Add doctor |
 | --- | --- |
 | ![Login](docs/screenshots/login-desktop.png) | ![Add doctor](docs/screenshots/add-doctor-desktop.png) |
+
+### Dark mode
+
+| Dashboard | Doctor profile |
+| --- | --- |
+| ![Dashboard in dark mode](docs/screenshots/dashboard-dark-desktop.png) | ![Doctor profile in dark mode](docs/screenshots/doctor-detail-dark-desktop.png) |
 
 ### Mobile
 
