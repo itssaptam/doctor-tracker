@@ -11,14 +11,14 @@ import { ThemeToggle } from "@/components/ui/theme-toggle";
 import { cn } from "@/lib/cn";
 
 const NAV = [
-  { href: "/", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/doctors", label: "Doctors", icon: Stethoscope },
   { href: "/patients", label: "Patients", icon: Users },
 ];
 
 function Brand() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 px-2">
+    <Link href="/dashboard" className="flex items-center gap-2.5 px-2">
       <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white shadow-sm">
         <Activity className="h-4.5 w-4.5" aria-hidden />
       </span>
@@ -31,7 +31,7 @@ function NavList({ pathname, onNavigate }: { pathname: string; onNavigate?: () =
   return (
     <nav className="space-y-1" aria-label="Main">
       {NAV.map(({ href, label, icon: Icon }) => {
-        const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+        const active = pathname === href || pathname.startsWith(`${href}/`);
         return (
           <Link
             key={href}

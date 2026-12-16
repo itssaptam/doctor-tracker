@@ -84,3 +84,62 @@ dialog[open] {
     background-size: 1.25rem 1.25rem;
   }
 }
+
+/* Landing page ------------------------------------------------------------ */
+.landing-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+.landing-aurora {
+  background:
+    radial-gradient(closest-side at 35% 45%, rgb(51 130 252 / 0.55), transparent),
+    radial-gradient(closest-side at 65% 40%, rgb(16 185 129 / 0.3), transparent),
+    radial-gradient(closest-side at 50% 70%, rgb(139 92 246 / 0.3), transparent);
+  filter: blur(40px);
+  animation: landing-drift 18s ease-in-out infinite alternate;
+}
+.landing-rise {
+  animation: landing-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.landing-packet {
+  animation: landing-packet 3.2s ease-in-out infinite;
+}
+/* The aurora is centered with translateX(-50%); the drift keeps that offset. */
+@keyframes landing-drift {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(-44%) scale(1.08);
+  }
+}
+@keyframes landing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes landing-packet {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-aurora,
+  .landing-rise,
+  .landing-packet {
+    animation: none;
+  }
+}

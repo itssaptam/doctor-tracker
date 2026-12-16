@@ -11,15 +11,17 @@ export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const hasSession = request.cookies.has(AUTH_COOKIE);
   const isLogin = pathname === "/login";
+  // The landing page is public; it shows "Open dashboard" instead of "Sign in" when signed in.
+  const isPublic = isLogin || pathname === "/";
 
-  if (!hasSession && !isLogin) {
+  if (!hasSession && !isPublic) {
     const url = new URL("/login", request.url);
-    if (pathname !== "/") url.searchParams.set("next", pathname + search);
+    if (pathname !== "/dashboard") url.searchParams.set("next", pathname + search);
     return NextResponse.redirect(url);
   }
 
   if (hasSession && isLogin) {
-    return NextResponse.redirect(new URL("/", request.url));
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
   return NextResponse.next();

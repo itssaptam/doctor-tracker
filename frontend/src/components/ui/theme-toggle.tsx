@@ -11,7 +11,8 @@ const OPTIONS: { value: Theme; label: string; Icon: typeof Sun }[] = [
   { value: "system", label: "System", Icon: Monitor },
 ];
 
-export function ThemeToggle({ className }: { className?: string }) {
+/** `compact` shows icons only (labels stay available to screen readers and as tooltips). */
+export function ThemeToggle({ className, compact = false }: { className?: string; compact?: boolean }) {
   // The server can't know the stored choice; "system" until hydrated.
   const theme = useSyncExternalStore(subscribeTheme, getTheme, () => "system" as Theme);
 
@@ -33,13 +34,14 @@ export function ThemeToggle({ className }: { className?: string }) {
             title={label}
             onClick={() => setTheme(value)}
             className={cn(
-              "flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 py-1.5 text-xs font-medium transition-colors",
+              "flex flex-1 items-center justify-center gap-1.5 rounded-md py-1.5 text-xs font-medium transition-colors",
+              compact ? "px-2" : "px-2.5",
               "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand-500",
               active ? "bg-surface text-slate-900 shadow-xs" : "text-slate-500 hover:text-slate-800",
             )}
           >
             <Icon className="h-3.5 w-3.5" aria-hidden />
-            <span>{label}</span>
+            <span className={cn(compact && "sr-only")}>{label}</span>
           </button>
         );
       })}

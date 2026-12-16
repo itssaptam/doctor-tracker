@@ -10,7 +10,7 @@ import { useLogin } from "./api";
 
 /** Only allow same-site relative redirects after login. */
 function safeNext(next: string | null) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/dashboard";
 }
 
 export function LoginForm() {

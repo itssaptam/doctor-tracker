@@ -105,3 +105,20 @@ export async function getOverview(req, res) {
     },
   });
 }
+
+/**
+ * Public, unauthenticated headline numbers for the landing page. Counts only:
+ * no names, contacts or other patient data ever leave through this route.
+ */
+export async function getPublicSummary(_req, res) {
+  const [doctors, patients, specializations, hospitals, conditions] = await Promise.all([
+    Doctor.estimatedDocumentCount(),
+    Patient.estimatedDocumentCount(),
+    Doctor.distinct('specialization').then((v) => v.length),
+    Doctor.distinct('hospital').then((v) => v.length),
+    Patient.distinct('condition').then((v) => v.length),
+  ]);
+  // Overrides the /api no-store default: these numbers are public and change slowly.
+  res.set('Cache-Control', 'public, max-age=60, s-maxage=300');
+  res.json({ data: { doctors, patients, specializations, hospitals, conditions } });
+}

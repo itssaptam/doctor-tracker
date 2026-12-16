@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="text-sm font-semibold text-brand-600 dark:text-brand-400">404</p>
       <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Page not found</h1>
       <p className="text-sm text-slate-500">The page you’re looking for doesn’t exist.</p>
-      <Link href="/" className={buttonClass()}>
+      <Link href="/dashboard" className={buttonClass()}>
         Go to dashboard
       </Link>
     </div>

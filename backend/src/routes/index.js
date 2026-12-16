@@ -5,12 +5,16 @@ import authRoutes from './auth.routes.js';
 import doctorRoutes from './doctor.routes.js';
 import patientRoutes from './patient.routes.js';
 import statsRoutes from './stats.routes.js';
+import { getPublicSummary } from '../controllers/stats.controller.js';
 
 const router = Router();
 
 router.get('/health', (_req, res) => {
   res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down' });
 });
+
+// Public headline counts for the landing page (no personal data).
+router.get('/public/summary', getPublicSummary);
 
 router.use('/auth', authRoutes);
 

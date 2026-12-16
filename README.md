@@ -39,7 +39,7 @@ doctor-tracker/
 │   └── scripts/             seed data, zero-install local MongoDB
 ├── frontend/                Next.js client
 │   └── src/
-│       ├── app/             routes: /login, / (dashboard), /doctors, /doctors/[id], /patients
+│       ├── app/             routes: / (landing), /login, /dashboard, /doctors, /doctors/[id], /patients
 │       ├── proxy.ts         route protection (redirects signed-out users)
 │       ├── components/      reusable UI (DataTable, Modal, Pagination, FilterBar, …) + layout
 │       ├── features/        auth, dashboard, doctors, patients (views + data hooks)
@@ -133,7 +133,7 @@ For production, run `npm run build && npm start` in `frontend/`, and `npm start`
 
 ### API overview
 
-All endpoints are under `/api`. Everything except `/health` and `/auth/login` requires an authenticated admin.
+All endpoints are under `/api`. Everything except `/health`, `/public/summary` and `/auth/login` requires an authenticated admin.
 
 | Method | Endpoint | Purpose |
 | --- | --- | --- |
@@ -149,6 +149,7 @@ All endpoints are under `/api`. Everything except `/health` and `/auth/login` re
 | GET | `/patients/meta` | Distinct conditions |
 | PATCH / DELETE | `/patients/:id` | Edit / delete a patient |
 | GET | `/stats/overview?days=7\|30\|90\|365&tz` | Dashboard analytics |
+| GET | `/public/summary` | Public headline counts for the landing page (doctors, patients, hospitals, specializations, conditions; no personal data) |
 
 Errors share one shape: `{ "error": { "message", "details?": { field: message } } }`. The status codes are 400 for validation errors, 401/403 for auth, 404 for missing records and 409 for duplicates.
 
