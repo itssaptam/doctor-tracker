@@ -9,7 +9,8 @@
     "seed": "node scripts/seed.js",
     "seed:reset": "node scripts/seed.js --reset",
     "db:local": "node scripts/local-db.js",
-    "seed:demo": "node scripts/seed.js --demo"
+    "seed:demo": "node scripts/seed.js --demo",
+    "data:clear": "node scripts/clear-data.js"
   },
   "license": "MIT",
   "type": "module",
