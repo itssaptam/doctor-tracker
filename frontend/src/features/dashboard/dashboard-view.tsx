@@ -97,6 +97,7 @@ export function DashboardView() {
                 <StatCard
                   label="Total doctors"
                   value={formatNumber(data.totals.doctors)}
+                  href="/doctors"
                   icon={Stethoscope}
                   tone="bg-brand-50 text-brand-600 dark:bg-brand-500/15 dark:text-brand-400"
                   hint={`+${formatNumber(data.totals.newDoctors)} in ${rangeLabel}`}
@@ -104,6 +105,7 @@ export function DashboardView() {
                 <StatCard
                   label="Total patients"
                   value={formatNumber(data.totals.patients)}
+                  href="/patients"
                   icon={Users}
                   tone="bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400"
                   hint={`across ${formatNumber(data.totals.conditions)} conditions`}
