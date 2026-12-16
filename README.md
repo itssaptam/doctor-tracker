@@ -1,5 +1,18 @@
 # Doctor Tracker
 
+**Live demo: [doctor-tracker-saptam.vercel.app](https://doctor-tracker-saptam.vercel.app)**
+
+## Live demo
+
+| | |
+| --- | --- |
+| App | https://doctor-tracker-saptam.vercel.app |
+| API health check | https://doctor-tracker-backend-drab.vercel.app/api/health |
+| Admin email | `admin@doctortracker.dev` |
+| Admin password | Shared with the submission |
+
+The demo runs on Vercel (Next.js frontend and Express API as separate projects) with MongoDB Atlas, and is loaded with fictional demo data (see [About the demo data](#database--seeding)). Light, dark and system themes are available from the sidebar.
+
 ## Description
 
 Doctor Tracker is a secure admin portal for clinics and hospital groups to manage their doctors and the patients under each doctor's care. Administrators sign in, register doctors, add or remove patients from a doctor's list, and manage every patient record from one searchable, filterable, paginated view. A live analytics dashboard turns the data into answers at a glance: how many doctors and patients there are, how registrations are trending, which doctors carry the heaviest caseload, and which conditions and departments drive demand.
