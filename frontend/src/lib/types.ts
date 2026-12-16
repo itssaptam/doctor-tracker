@@ -19,6 +19,15 @@ export interface Doctor {
   patientCount: number;
 }
 
+/** Caseload insights for a doctor's profile (GET /doctors/:id/stats). */
+export interface DoctorStats {
+  totalPatients: number;
+  newPatients: number;
+  recentDays: number;
+  averageAge: number | null;
+  topConditions: { condition: string; count: number }[];
+}
+
 export interface DoctorRef {
   _id: string;
   name: string;

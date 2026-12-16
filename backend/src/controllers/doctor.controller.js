@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import { Doctor } from '../models/Doctor.js';
 import { Patient } from '../models/Patient.js';
 import { ApiError } from '../utils/ApiError.js';
@@ -56,6 +57,52 @@ export async function getDoctor(req, res) {
   const doctor = await ensureDoctor(req.valid.params.id);
   const patientCount = await Patient.countDocuments({ doctor: doctor._id });
   res.json({ data: { ...doctor, patientCount } });
+}
+
+const RECENT_DAYS = 30;
+
+/**
+ * Caseload insights for one doctor's profile header, in a single aggregation.
+ * The $match uses the {doctor, createdAt} index, so only this doctor's patients are read.
+ */
+export async function getDoctorStats(req, res) {
+  const { id } = req.valid.params;
+  await ensureDoctor(id);
+  const since = new Date(Date.now() - RECENT_DAYS * 24 * 60 * 60 * 1000);
+
+  const [result] = await Patient.aggregate([
+    { $match: { doctor: new mongoose.Types.ObjectId(id) } },
+    {
+      $facet: {
+        summary: [
+          {
+            $group: {
+              _id: null,
+              total: { $sum: 1 },
+              averageAge: { $avg: '$age' },
+              recent: { $sum: { $cond: [{ $gte: ['$createdAt', since] }, 1, 0] } },
+            },
+          },
+        ],
+        topConditions: [
+          { $group: { _id: '$condition', count: { $sum: 1 } } },
+          { $sort: { count: -1, _id: 1 } },
+          { $limit: 3 },
+        ],
+      },
+    },
+  ]);
+
+  const summary = result.summary[0];
+  res.json({
+    data: {
+      totalPatients: summary?.total ?? 0,
+      newPatients: summary?.recent ?? 0,
+      recentDays: RECENT_DAYS,
+      averageAge: summary ? Math.round(summary.averageAge) : null,
+      topConditions: result.topConditions.map((c) => ({ condition: c._id, count: c.count })),
+    },
+  });
 }
 
 export async function createDoctor(req, res) {

@@ -143,6 +143,7 @@ All endpoints are under `/api`. Everything except `/health`, `/public/summary` a
 | POST | `/doctors` | Create a doctor |
 | GET | `/doctors/meta`, `/doctors/options` | Filter values; lightweight picker list |
 | GET | `/doctors/:id` | Doctor profile + patient count |
+| GET | `/doctors/:id/stats` | Caseload insights: total, new in 30 days, average age, top conditions |
 | GET / POST | `/doctors/:id/patients` | List / add patients for a doctor |
 | DELETE | `/doctors/:id/patients/:patientId` | Remove a patient from a doctor's list |
 | GET | `/patients?page&limit&search&condition&gender&doctor&from&to&sort` | Paginated, filtered patient list |

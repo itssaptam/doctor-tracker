@@ -10,7 +10,7 @@ const palette = [
   "bg-cyan-100 text-cyan-700 dark:bg-cyan-500/20 dark:text-cyan-300",
 ];
 
-export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" | "lg" }) {
+export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md" | "lg" | "xl" }) {
   let hash = 0;
   for (const ch of name) hash = (hash * 17 + ch.charCodeAt(0)) >>> 0;
   return (
@@ -22,6 +22,7 @@ export function Avatar({ name, size = "md" }: { name: string; size?: "sm" | "md"
         size === "sm" && "h-8 w-8 text-xs",
         size === "md" && "h-9 w-9 text-sm",
         size === "lg" && "h-14 w-14 text-lg",
+        size === "xl" && "h-16 w-16 text-xl",
       )}
     >
       {initials(name)}

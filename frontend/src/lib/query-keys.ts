@@ -7,6 +7,8 @@ export const queryKeys = {
     list: (params: object) => ["doctors", "list", params] as const,
     detail: (id: string) => ["doctors", "detail", id] as const,
     patients: (id: string, params: object) => ["doctors", "detail", id, "patients", params] as const,
+    // Under "doctors" so patient changes (which invalidate doctors.all) refresh it too.
+    stats: (id: string) => ["doctors", "detail", id, "stats"] as const,
     meta: ["doctors", "meta"] as const,
     options: ["doctors", "options"] as const,
   },

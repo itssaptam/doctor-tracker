@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { api } from "@/lib/api";
 import { dayBoundary } from "@/lib/format";
 import { queryKeys } from "@/lib/query-keys";
-import type { Doctor, DoctorInput, DoctorRef, Paginated, Patient, PatientInput } from "@/lib/types";
+import type { Doctor, DoctorInput, DoctorRef, DoctorStats, Paginated, Patient, PatientInput } from "@/lib/types";
 
 export const PAGE_SIZE = 10;
 
@@ -68,6 +68,13 @@ export function useDoctor(id: string) {
   return useQuery({
     queryKey: queryKeys.doctors.detail(id),
     queryFn: () => api.get<{ data: Doctor }>(`/doctors/${id}`).then((r) => r.data),
+  });
+}
+
+export function useDoctorStats(id: string) {
+  return useQuery({
+    queryKey: queryKeys.doctors.stats(id),
+    queryFn: () => api.get<{ data: DoctorStats }>(`/doctors/${id}/stats`).then((r) => r.data),
   });
 }
 

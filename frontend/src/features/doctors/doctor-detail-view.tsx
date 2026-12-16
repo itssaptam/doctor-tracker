@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Building2, CalendarDays, Mail, Phone, Plus, Trash2, UserRound, Users } from "lucide-react";
+import { ArrowLeft, Building2, Mail, Phone, Plus, Trash2, UserRound, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -17,24 +17,92 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useUrlFilters } from "@/hooks/use-url-filters";
 import { ApiError } from "@/lib/api";
 import { formatDate } from "@/lib/format";
-import type { Patient } from "@/lib/types";
+import type { Doctor, DoctorStats, Patient } from "@/lib/types";
 import { ConditionBadge, PatientContact, PatientIdentity } from "@/features/patients/patient-cells";
 import { PatientForm } from "@/features/patients/patient-form";
-import { useAddDoctorPatient, useDoctor, useDoctorPatients, useRemoveDoctorPatient } from "./api";
+import { useAddDoctorPatient, useDoctor, useDoctorPatients, useDoctorStats, useRemoveDoctorPatient } from "./api";
 
 const FILTER_KEYS = ["search"] as const;
 
-function ProfileItem({ icon: Icon, label, children }: { icon: typeof Mail; label: string; children: React.ReactNode }) {
+function ContactLink({ href, icon: Icon, children }: { href: string; icon: typeof Mail; children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-3">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500">
-        <Icon className="h-4 w-4" aria-hidden />
-      </span>
-      <div className="min-w-0">
-        <dt className="text-xs text-slate-500">{label}</dt>
-        <dd className="truncate text-sm font-medium text-slate-900">{children}</dd>
-      </div>
+    <a
+      href={href}
+      className="inline-flex min-w-0 items-center gap-2 rounded-lg bg-surface px-3 py-2 text-sm font-medium text-slate-700 shadow-xs ring-1 ring-slate-200 transition-colors ring-inset hover:bg-slate-50 hover:text-slate-900"
+    >
+      <Icon className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+      <span className="truncate">{children}</span>
+    </a>
+  );
+}
+
+function Stat({ label, children, hint }: { label: string; children: React.ReactNode; hint?: string }) {
+  return (
+    <div className="min-w-0 px-5 py-4">
+      <dt className="text-xs font-medium text-slate-500">{label}</dt>
+      <dd className="mt-1 truncate text-lg font-semibold tracking-tight text-slate-900">{children}</dd>
+      {hint && <p className="truncate text-xs text-slate-400">{hint}</p>}
     </div>
+  );
+}
+
+/** Doctor identity, contact actions and a strip of caseload insights. */
+function ProfileHeader({ doctor, stats }: { doctor?: Doctor; stats?: DoctorStats }) {
+  if (!doctor) {
+    return (
+      <Card className="p-6">
+        <div className="flex items-center gap-4">
+          <Skeleton className="h-16 w-16 rounded-full" />
+          <div className="space-y-2">
+            <Skeleton className="h-6 w-48" />
+            <Skeleton className="h-4 w-64" />
+          </div>
+        </div>
+        <Skeleton className="mt-6 h-16" />
+      </Card>
+    );
+  }
+
+  const top = stats?.topConditions[0];
+  const statValue = (v: React.ReactNode) => (stats ? v : <Skeleton className="mt-1.5 h-5 w-14" />);
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="relative flex flex-col gap-5 p-6 md:flex-row md:items-center md:justify-between">
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-brand-50/70 to-transparent dark:from-brand-500/10" />
+        <div className="relative flex min-w-0 items-center gap-4">
+          <Avatar name={doctor.name} size="xl" />
+          <div className="min-w-0">
+            <h1 className="truncate text-2xl font-semibold tracking-tight text-slate-900">{doctor.name}</h1>
+            <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm text-slate-500">
+              <Badge tone="brand">{doctor.specialization}</Badge>
+              <span className="inline-flex items-center gap-1.5">
+                <Building2 className="h-4 w-4 text-slate-400" aria-hidden />
+                {doctor.hospital}
+              </span>
+            </div>
+          </div>
+        </div>
+        <div className="relative flex min-w-0 flex-col gap-2 sm:flex-row md:shrink-0">
+          <ContactLink href={`mailto:${doctor.email}`} icon={Mail}>
+            {doctor.email}
+          </ContactLink>
+          <ContactLink href={`tel:${doctor.phone}`} icon={Phone}>
+            {doctor.phone}
+          </ContactLink>
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-2 divide-slate-100 border-t border-slate-100 bg-slate-50/60 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x">
+        <Stat label="Patients">{statValue(stats?.totalPatients ?? doctor.patientCount)}</Stat>
+        <Stat label={`New in ${stats?.recentDays ?? 30} days`}>{statValue(stats?.newPatients)}</Stat>
+        <Stat label="Top condition" hint={top ? `${top.count} ${top.count === 1 ? "patient" : "patients"}` : undefined}>
+          {statValue(top?.condition ?? "—")}
+        </Stat>
+        <Stat label="Average age">{statValue(stats?.averageAge != null ? `${stats.averageAge} yrs` : "—")}</Stat>
+        <Stat label="On staff since">{formatDate(doctor.createdAt)}</Stat>
+      </dl>
+    </Card>
   );
 }
 
@@ -43,6 +111,7 @@ export function DoctorDetailView({ id }: { id: string }) {
   const { values, page, update } = useUrlFilters(FILTER_KEYS);
   const params = useMemo(() => ({ search: values.search, page }), [values.search, page]);
   const patients = useDoctorPatients(id, params);
+  const { data: stats } = useDoctorStats(id);
   const add = useAddDoctorPatient(id);
   const remove = useRemoveDoctorPatient(id);
 
@@ -106,64 +175,28 @@ export function DoctorDetailView({ id }: { id: string }) {
         <ArrowLeft className="h-4 w-4" /> All doctors
       </Link>
 
-      <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <Card className="h-fit p-6">
-          {isPending || !doctor ? (
-            <div className="space-y-4">
-              <Skeleton className="h-14 w-14 rounded-full" />
-              <Skeleton className="h-5 w-40" />
-              <Skeleton className="h-4 w-24" />
-              <Skeleton className="h-24" />
-            </div>
-          ) : (
-            <>
-              <div className="flex items-center gap-4">
-                <Avatar name={doctor.name} size="lg" />
-                <div className="min-w-0">
-                  <h1 className="truncate text-xl font-semibold tracking-tight text-slate-900">{doctor.name}</h1>
-                  <Badge tone="brand" className="mt-1">
-                    {doctor.specialization}
-                  </Badge>
-                </div>
-              </div>
-              <dl className="mt-6 space-y-4 border-t border-slate-100 pt-6">
-                <ProfileItem icon={Building2} label="Hospital">
-                  {doctor.hospital}
-                </ProfileItem>
-                <ProfileItem icon={Mail} label="Email">
-                  <a href={`mailto:${doctor.email}`} className="hover:text-brand-700 dark:hover:text-brand-300">
-                    {doctor.email}
-                  </a>
-                </ProfileItem>
-                <ProfileItem icon={Phone} label="Phone">
-                  <a href={`tel:${doctor.phone}`} className="hover:text-brand-700 dark:hover:text-brand-300">
-                    {doctor.phone}
-                  </a>
-                </ProfileItem>
-                <ProfileItem icon={CalendarDays} label="Added">
-                  {formatDate(doctor.createdAt)}
-                </ProfileItem>
-                <ProfileItem icon={Users} label="Patients">
-                  {doctor.patientCount}
-                </ProfileItem>
-              </dl>
-            </>
-          )}
-        </Card>
+      <div className="space-y-6">
+        <ProfileHeader doctor={isPending ? undefined : doctor} stats={stats} />
 
-        <Card className="xl:col-span-2">
+        <Card>
           <CardHeader
             title="Patients"
             description={doctor ? `Patients under the care of ${doctor.name}` : undefined}
             action={
-              <Button size="sm" onClick={() => setAdding(true)} disabled={!doctor}>
-                <Plus className="h-4 w-4" /> Add patient
-              </Button>
+              <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                <SearchInput
+                  value={values.search}
+                  onChange={(search) => update({ search })}
+                  placeholder="Search this doctor’s patients…"
+                  className="sm:w-72"
+                />
+                <Button onClick={() => setAdding(true)} disabled={!doctor} className="shrink-0">
+                  <Plus className="h-4 w-4" /> Add patient
+                </Button>
+              </div>
             }
           />
-          <div className="p-4 sm:px-5">
-            <SearchInput value={values.search} onChange={(search) => update({ search })} placeholder="Search this doctor’s patients…" />
-          </div>
+          <div className="h-4" />
           <DataTable
             columns={columns}
             rows={patients.data?.data}
